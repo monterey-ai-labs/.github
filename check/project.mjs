@@ -1,5 +1,5 @@
 // What a new project's folder says about itself.
-export const topics = ['Health', 'Technology', 'Science', 'Business', 'Energy', 'Finance', 'Culture', 'Games', 'Climate', 'Space', 'Other']
+export const topics = ['Health', 'Technology', 'Science', 'Business', 'Energy', 'Finance', 'Culture', 'Music', 'ML', 'Games', 'Climate', 'Space', 'Other']
 export const folder = /^([a-z][a-z0-9-]{1,39})\//
 export const reserved = ['clips', 'assets', 'remixes', 'new-projects', 'opentoken']
 const words = (s) => s.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]*>/g, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()
