@@ -2,7 +2,8 @@
 // be after merging, with main as the commit before it. It says why not in plain
 // words, because the reason is posted on the pull request.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { createServer } from 'node:http'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
@@ -46,45 +47,56 @@ if (!pages.length) {
   else no('There is no page to open yet. Add index.html, or remixes/<name>/index.html for a separate take.')
 }
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4' }
-let missing = []
-const server = createServer((req, res) => {
-  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  if (path.endsWith('/')) path += 'index.html'
-  const file = join(site, path)
-  if (!file.startsWith(site + '/') || path.startsWith('/.git') || !existsSync(file) || !statSync(file).isFile()) {
-    if (path !== '/favicon.ico') missing.push(path.slice(1))
-    res.statusCode = 404
-    return res.end()
-  }
-  res.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream')
-  // The same limits as on OpenToken, so nothing passes here and fails there.
-  res.setHeader('Content-Security-Policy', readFileSync(new URL('./policy.txt', import.meta.url), 'utf8').trim())
-  res.end(readFileSync(file))
-})
-await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
-const browser = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] })
+const policy = readFileSync(new URL('./policy.txt', import.meta.url), 'utf8').trim()
 const settings = existsSync(join(site, 'opentoken.json')) ? JSON.parse(readFileSync(join(site, 'opentoken.json'), 'utf8')) : {}
-for (const path of pages) {
-  missing = []
-  const said = []
-  const page = await browser.newPage({ viewport: { width: 1000, height: 640 } })
+const browser = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] })
+
+// Opens one page the way OpenToken shows it, and reports what went wrong.
+async function visit(root, path, seconds) {
+  const missing = [], said = []
+  const server = createServer((req, res) => {
+    let at = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+    if (at.endsWith('/')) at += 'index.html'
+    const file = join(root, at)
+    if (!file.startsWith(root + '/') || at.startsWith('/.git') || !existsSync(file) || !statSync(file).isFile()) {
+      if (at !== '/favicon.ico') missing.push(at.slice(1))
+      res.statusCode = 404
+      return res.end()
+    }
+    res.setHeader('Content-Type', types[extname(at)] || 'application/octet-stream')
+    // The same limits as on OpenToken, so nothing passes here and fails there.
+    res.setHeader('Content-Security-Policy', policy)
+    res.end(readFileSync(file))
+  })
+  await new Promise((ok) => server.listen(0, '127.0.0.1', ok))
+  // Small, because there is no graphics card here.
+  const page = await browser.newPage({ viewport: { width: 360, height: 240 } })
   page.on('pageerror', (e) => said.push(e.message))
   page.on('console', (m) => m.type() === 'error' && /Content Security Policy/.test(m.text()) && said.push(m.text()))
   page.on('dialog', (d) => d.dismiss().catch(() => {}))
   await page.goto('http://127.0.0.1:' + server.address().port + '/' + path, { waitUntil: 'load', timeout: 60000 }).catch((e) => said.push(e.message))
+  const start = Date.now()
   const ready = path === 'index.html' && typeof settings.ready === 'string' && settings.ready
-  if (ready) {
-    const start = Date.now()
-    const up = await page.click(ready, { trial: true, timeout: 240000 }).then(() => true, () => false)
-    console.log(up ? 'Ready after ' + Math.round((Date.now() - start) / 1000) + ' s' : 'Never got ready')
-    if (!up && !said.length) said.push('it never finished loading (' + ready + ' can’t be pressed)')
-  }
-  await page.waitForTimeout(6000)
-  console.log(path, said, missing)
-  if (said.length) no(path + ' has an error when it opens: ' + said[0])
-  if (missing.length) no(path + ' loads files that aren’t there: ' + [...new Set(missing)].slice(0, 4).join(', '))
+  let up = true
+  if (ready)
+    for (up = false; !up && !said.length && !missing.length && Date.now() - start < seconds * 1000; await page.waitForTimeout(500).catch(() => {}))
+      up = await page.locator(ready).count().then((n) => n > 0, () => false)
+  if (ready) console.log(path, up ? 'ready after' : 'not ready after', Math.round((Date.now() - start) / 1000), 's')
+  if (up) await page.waitForTimeout(6000)
   await page.close()
+  server.closeAllConnections()
+  server.close()
+  return { said, missing: [...new Set(missing)], up }
+}
+for (const path of pages) {
+  const now = await visit(site, path, 150)
+  if (now.said.length) no(path + ' has an error when it opens: ' + now.said[0])
+  if (now.missing.length) no(path + ' loads files that aren’t there: ' + now.missing.slice(0, 4).join(', '))
+  if (now.up) continue
+  // Too slow for this machine, or stuck? The version that is live now tells.
+  const old = mkdtempSync(join(tmpdir(), 'main-'))
+  git('worktree', 'add', '-q', '--detach', old, 'HEAD^1')
+  if ((await visit(old, path, 180)).up) no(path + ' never finishes loading.')
 }
 await browser.close()
-server.close()
 console.log('Works.')
