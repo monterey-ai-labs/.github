@@ -82,4 +82,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ needs.merge.outputs.number }}
           LINK: ${{ needs.merge.outputs.link }}
-        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "It’s live: $LINK"
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "It’s live: $LINK"
