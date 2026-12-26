@@ -4,6 +4,12 @@ Play a project in your browser, then use spare Codex or Claude time to improve i
 
 [Play two versions](https://opentoken2.vercel.app/compare) · [Pick a first contribution](https://opentoken2.vercel.app/start) · [Use the OpenToken skill in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse the projects](https://opentoken2.vercel.app/projects)
 
+## [Where 2.17 billion coding tokens went](https://opentoken2.vercel.app/tokens)
+
+Ski First Chair, take a swing at Pebble Beach or try three robots. You can see how the reported total grew for each project. The numbers include cached input, and the [public data and counting method](https://github.com/monterey-ai-labs/opentoken-usage) explain what they cover.
+
+**[Check your own session](https://opentoken2.vercel.app/check)** to see new input, cache reads and output from one Codex or Claude Code log. The file stays in your browser. You can also [download the tool](https://github.com/monterey-ai-labs/opentoken-usage/archive/refs/heads/main.zip) and open `public/check.html` offline.
+
 ## [Turn your GitHub repos into a city](https://opentoken2.vercel.app/skyline)
 
 Pick a building to explore a project. Height shows repository size and roof color shows language. Enter a public GitHub name to make your own map, then choose **Share** to put it in a README.
