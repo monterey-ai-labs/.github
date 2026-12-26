@@ -35,7 +35,7 @@ We gave Codex the same game request twice. One run used **21,650 tokens** and th
 - [Choose a change in a public pull request](https://opentoken2.vercel.app/code#pr) and ask which version is clearer. [Try a Tiny Golf change](https://opentoken2.vercel.app/code#pr=monterey-ai-labs/tiny-golf/3) or [create a voting link from your terminal](https://github.com/monterey-ai-labs/opentoken-compare#compare-two-code-snippets).
 - [Compare two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try the clock example](https://opentoken2.vercel.app/review#clock).
 - Make a review link in [Codex or Claude Code](https://github.com/monterey-ai-labs/opentoken-skill#ask-for-feedback-from-your-editor) or add one to a [GitHub Actions summary](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/action).
-- For private work, [compare two screenshots or HTML files offline](https://opentoken2.vercel.app/pair). [Get the source](https://github.com/monterey-ai-labs/opentoken-compare).
+- For private work, [compare two screenshots or HTML files offline](https://opentoken2.vercel.app/pair). [Download all five offline tools](https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/main/offline/opentoken-offline.zip) or [inspect their source](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/offline).
 
 ## [Where 2.17 billion coding tokens went](https://opentoken2.vercel.app/tokens)
 
