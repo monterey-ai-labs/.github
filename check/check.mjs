@@ -9,6 +9,7 @@ import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { problems } from './code.mjs'
 import { guarded, guardedWhy } from './guard.mjs'
+import { about, folder, reserved, topics } from './project.mjs'
 
 const site = resolve(process.argv[2])
 const git = (...a) => execFileSync('git', ['-c', 'safe.directory=*', '-C', site, ...a], { encoding: 'utf8', maxBuffer: 1e9 })
@@ -22,6 +23,25 @@ const changed = git('diff', '--name-only', '-z', 'HEAD^1', 'HEAD').split('\0').f
 if (!changed.length) no('It doesn’t change any files.')
 const held = guarded(changed)
 if (held) no(guardedWhy(held))
+const main = (f) => {
+  try {
+    return git('show', 'HEAD^1:' + f)
+  } catch {}
+}
+// In the repo where projects start, a pull request adds one folder and nothing else.
+let fresh
+if (/"new-projects"/.test(main('opentoken.json') || '')) {
+  const names = new Set(changed.map((f) => folder.exec(f)?.[1]))
+  fresh = [...names][0]
+  if (names.size !== 1 || !fresh) no('Add one new folder for your project, in lowercase like tiny-golf, and leave everything else alone.')
+  if (reserved.includes(fresh) || git('ls-tree', '--name-only', 'HEAD^1', fresh).trim() || (await fetch('https://github.com/monterey-ai-labs/' + fresh, { method: 'HEAD' })).status === 200)
+    no('There is already a project called ' + fresh + '. Pick another folder name, or change that one in its own repo.')
+  const read = (f) => (existsSync(join(site, fresh, f)) ? readFileSync(join(site, fresh, f), 'utf8') : '')
+  if (!read('index.html')) no('Add ' + fresh + '/index.html, the page people open.')
+  const { title, body, topic } = about(read('README.md'), read('opentoken.json'))
+  if (!title || !body) no('Add ' + fresh + '/README.md with “# Its name” and then a short paragraph saying what it is. That is the post people see.')
+  if (!topic) no('Add ' + fresh + '/opentoken.json with a topic, like { "topic": "Games" }. It can be ' + topics.join(', ') + '.')
+}
 const files = git('ls-tree', '-r', '-z', '-l', 'HEAD').split('\0').filter(Boolean).map((l) => /^(\d+) \w+ \w+ +(\S+)\t(.*)$/s.exec(l).slice(1))
 for (const [mode, size, path] of files) {
   if (mode === '120000' || mode === '160000') no(path + ' is a link to somewhere else. Put the real file there.')
@@ -38,7 +58,7 @@ const before = new Set(problems(code('HEAD^1')))
 const broken = problems(code('HEAD')).filter((p) => !before.has(p))
 if (broken.length) no(broken.slice(0, 3).join(' '))
 
-const pages = [...new Set(changed.map((f) => /^remixes\/[^/]+\//.exec(f)?.[0] || ''))].map((d) => d + 'index.html').filter((p) => existsSync(join(site, p)))
+const pages = fresh ? [fresh + '/index.html'] : [...new Set(changed.map((f) => /^remixes\/[^/]+\//.exec(f)?.[0] || ''))].map((d) => d + 'index.html').filter((p) => existsSync(join(site, p)))
 const lost = ['index.html', ...changed].find((f) => /(^|\/)index\.html$/.test(f) && !existsSync(join(site, f)) && git('ls-tree', '--name-only', 'HEAD^1', f).trim())
 if (lost) no(lost + ' is gone. That is the page people open.')
 if (!pages.length) {
