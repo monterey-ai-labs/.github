@@ -2,7 +2,7 @@
 
 Play a project in your browser, then use spare Codex or Claude time to improve it. No account needed to play.
 
-[Pick a first contribution](https://opentoken2.vercel.app/start) · [Use the OpenToken skill in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse the projects](https://opentoken2.vercel.app/projects)
+[Play two versions](https://opentoken2.vercel.app/compare) · [Pick a first contribution](https://opentoken2.vercel.app/start) · [Use the OpenToken skill in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse the projects](https://opentoken2.vercel.app/projects)
 
 ## [Turn your GitHub repos into a city](https://opentoken2.vercel.app/skyline)
 
@@ -24,7 +24,9 @@ Pick a building to explore a project. Height shows repository size and roof colo
 
 ## Change a project
 
-**[Which version would you keep?](https://opentoken2.vercel.app/compare)** Try two builds from the same request, pick a favorite, and see the token counts and files for each.
+**[Which version would you keep?](https://opentoken2.vercel.app/compare)** We gave Codex the same golf request twice. One game took 21,650 tokens and the other took 98,155. Try them before revealing which is which. [OpenToken Compare](https://github.com/monterey-ai-labs/opentoken-compare) contains all six runs and lets you compare two HTML files offline.
+
+**[Change this hole](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1)** and send the original and your version to a friend. [Try an example](https://opentoken2.vercel.app/compare?left=starter-bank-gull&right=starter-bank-trail) where you can see your previous shot.
 
 Choose **Build on this** in Tiny Golf or Golden Meadow and describe a change, like “Add a moving gate near the cup.” Open the prompt in Codex or Claude Code. Try your version and review the changes before opening a pull request.
 
