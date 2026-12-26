@@ -1,26 +1,27 @@
 # OpenToken
 
-Play a project in your browser, then use spare Codex or Claude time to improve it. No account needed to play.
-
-[Play two versions](https://opentoken2.vercel.app/compare) · [Pick a first contribution](https://opentoken2.vercel.app/start) · [Use the OpenToken skill in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse the projects](https://opentoken2.vercel.app/projects)
-
-## [Which game would you keep?](https://opentoken2.vercel.app/compare)
-
-We gave Codex the same golf request twice. One run used **21,650 tokens**. The other used **98,155**. Try a putt in each, make a blind pick and see which you chose.
+[Play two versions of Tiny Golf](https://opentoken2.vercel.app/compare). Take a putt in each, choose the one you’d keep and see how other players voted. You can play without signing in.
 
 [![Try two playable versions of the same bank shot](https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/main/golf.png)](https://opentoken2.vercel.app/compare)
 
-You can also compare a [world clock](https://opentoken2.vercel.app/compare/clock) and a [sorting race](https://opentoken2.vercel.app/compare/sort). Each pair started from the same request and Codex model. See the token breakdown after you choose. [Play with a group](https://opentoken2.vercel.app/compare#group) or [inspect this week’s results](https://opentoken2.vercel.app/compare#results).
+We gave Codex the same game request twice. One run used **21,650 tokens** and the other used **98,155**. That’s a 4.5× difference including cached input, or 1.08× without it. [Compare the runs](https://opentoken2.vercel.app/compare/checks) or [try any of the 8,954 possible shots](https://opentoken2.vercel.app/compare/shots).
 
-[Ask people to vote on two screenshots from a public pull request](https://opentoken2.vercel.app/review) or [try the clock example](https://opentoken2.vercel.app/review#clock).
+## Contribute to a project
 
-[Make an offline test with two screenshots or HTML files](https://opentoken2.vercel.app/pair). Your files stay on your device. [Get the offline tool and source](https://github.com/monterey-ai-labs/opentoken-compare).
+- **Playtest.** [Take the two-putt challenge](https://opentoken2.vercel.app/compare/putt), add your results to the [weekly test](https://opentoken2.vercel.app/compare#results) or [judge a new game](https://opentoken2.vercel.app/compare/open).
+- **Design.** [Add a hole to the public course](https://opentoken2.vercel.app/greens). Place the flag and piers, sink the putt to prove it works and challenge a friend.
+- **Build with your own Codex or Claude plan.** [Add a trail after a missed shot](https://opentoken2.vercel.app/compare#run=v1.bay.retry) or [pick a change players requested](https://opentoken2.vercel.app/compare#requests). The [terminal tool](https://github.com/monterey-ai-labs/opentoken-run) asks for approval before one public build. You get a link to compare it with the original.
+- **Help a library you use.** [Match dependencies to open issues](https://opentoken2.vercel.app/stack) in a JavaScript, Python or Rust project. Your project file stays on your device. [Get the offline version](https://github.com/monterey-ai-labs/opentoken-stack).
 
-[Check all six runs](https://opentoken2.vercel.app/compare/checks). The runs with edits used 258,118 more tokens. Cached input accounted for 95.8% of that gap.
+[Choose another project](https://opentoken2.vercel.app/start) · [Use OpenToken in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse all projects](https://opentoken2.vercel.app/projects)
 
-**[Add a hole to the Endless Course](https://opentoken2.vercel.app/greens)**. Place the ball, flag and piers in your browser. Every published layout has a working bank shot. Send someone your hole and see what they build next.
+## Compare two builds
 
-[Enter the Tiny Golf Open](https://opentoken2.vercel.app/compare/open) with an HTML file or [build a game from your terminal](https://github.com/monterey-ai-labs/opentoken-run) on your own plan. Send back a blind rematch or [pick a change players want](https://opentoken2.vercel.app/compare#requests).
+[Can you tell which clock had tools?](https://opentoken2.vercel.app/compare/spot) Play four blind rounds, then inspect [all eight attempts, the original request and the browser checks](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/clock). We published the test plan before the first run.
+
+[Start a group test](https://opentoken2.vercel.app/compare#group) with Tiny Golf, a [world clock](https://opentoken2.vercel.app/compare/clock) and a [sorting race](https://opentoken2.vercel.app/compare/sort). Or [enter your own game](https://opentoken2.vercel.app/compare/enter) as a single HTML file.
+
+For your own project, [put two public GitHub screenshots to a vote](https://opentoken2.vercel.app/review) or [try the clock example](https://opentoken2.vercel.app/review#clock). For private work, [compare two screenshots or HTML files offline](https://opentoken2.vercel.app/pair). [Get the source](https://github.com/monterey-ai-labs/opentoken-compare).
 
 ## [Where 2.17 billion coding tokens went](https://opentoken2.vercel.app/tokens)
 
@@ -51,8 +52,6 @@ Pick a building to explore a project. Height shows repository size and roof colo
 **[Play Golden Meadow](https://opentoken2.vercel.app/remix/golden-meadow#puppy=Flurry&weather=snow&speed=150&ball=blue)** · Name a puppy, play fetch in the snow and share your meadow. [See how the dogs chase the ball](https://github.com/monterey-ai-labs/golden-meadow/blob/main/dogs.js)
 
 ## Change a project
-
-**[Give back to a library you use](https://opentoken2.vercel.app/stack)** · Find an open issue in your JavaScript, Python or Rust dependencies. Search by name or match a file on your device. [Works offline](https://github.com/monterey-ai-labs/opentoken-stack).
 
 **[Change this hole](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1)** and send the original and your version to a friend. [See a shot trail added](https://opentoken2.vercel.app/compare?left=starter-bank-gull&right=starter-bank-trail) or [design a nine-hole course with friends](https://opentoken2.vercel.app/course).
 
