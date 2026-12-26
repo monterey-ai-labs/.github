@@ -14,7 +14,7 @@ for (const c of api('commits?per_page=12&sha=' + sha)) {
   const remix = files.map((f) => /^remixes\/[^/]+\//.exec(f)?.[0]).find(Boolean)
   const page = remix && existsSync(join(site, remix, 'index.html')) ? remix + 'index.html' : existsSync(join(site, 'index.html')) ? 'index.html' : null
   const title = c.commit.message.split('\n')[0], pr = / \(#(\d+)\)$/.exec(title)?.[1]
-  changes.push({ sha: c.sha, title: title.replace(/ \(#\d+\)$/, '').slice(0, 200), login: c.author?.login || null, name: c.author?.login || c.commit.author.name.slice(0, 60), avatar: c.author?.avatar_url || null, url: 'https://github.com/' + repo + (pr ? '/pull/' + pr : '/commit/' + c.sha), at: Date.parse(c.commit.committer.date), page, kind: remix ? 'remix' : files.every((f) => /\.md$|^LICENSE$|^\.github\//.test(f)) ? 'notes' : 'change' })
+  changes.push({ sha: c.sha, title: title.replace(/ \(#\d+\)$/, '').slice(0, 200), login: c.author?.login || null, name: c.author?.login || c.commit.author.name.slice(0, 60), avatar: c.author?.avatar_url || null, url: 'https://github.com/' + repo + (pr ? '/pull/' + pr : '/commit/' + c.sha), at: Date.parse(c.commit.committer.date), page, kind: remix ? 'remix' : files.every((f) => /\.md$|^LICENSE$|^opentoken\.json$|^\.git/.test(f)) ? 'notes' : 'change' })
 }
 rmSync(join(site, '.git'), { recursive: true, force: true })
 writeFileSync(join(site, 'opentoken-changes.json'), JSON.stringify({ repo, sha, page: existsSync(join(site, 'index.html')), changes }, null, 1))
