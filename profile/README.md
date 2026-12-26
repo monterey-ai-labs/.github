@@ -30,9 +30,11 @@ Pick a building to explore a project. Height shows repository size and roof colo
 
 ## Change a project
 
+**[Give back to a library you use](https://opentoken2.vercel.app/stack)** · Find an open issue in your JavaScript, Python or Rust dependencies. Search by name or match a file on your device. [Works offline](https://github.com/monterey-ai-labs/opentoken-stack).
+
 **[Which version would you keep?](https://opentoken2.vercel.app/compare)** We gave Codex the same golf request twice. One game took 21,650 tokens and the other took 98,155. Try them before revealing which is which. [OpenToken Compare](https://github.com/monterey-ai-labs/opentoken-compare) contains all six runs and lets you compare two HTML files offline.
 
-**[Change this hole](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1)** and send the original and your version to a friend. [Try an example](https://opentoken2.vercel.app/compare?left=starter-bank-gull&right=starter-bank-trail) where you can see your previous shot.
+**[Change this hole](https://opentoken2.vercel.app/room/tiny-golf/build/starter-bank-gull?edit=1)** and send the original and your version to a friend. [See a shot trail added](https://opentoken2.vercel.app/compare?left=starter-bank-gull&right=starter-bank-trail) or [design a nine-hole course with friends](https://opentoken2.vercel.app/course).
 
 Choose **Build on this** in Tiny Golf or Golden Meadow and describe a change, like “Add a moving gate near the cup.” Open the prompt in Codex or Claude Code. Try your version and review the changes before opening a pull request.
 
