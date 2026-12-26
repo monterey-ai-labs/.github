@@ -15,12 +15,14 @@ We gave Codex the same game request twice. One run used **21,650 tokens** and th
 
 - **Playtest.** [Take the two-putt challenge](https://opentoken2.vercel.app/compare/putt), add your results to the [weekly test](https://opentoken2.vercel.app/compare#results) or [judge a new game](https://opentoken2.vercel.app/compare/open).
 - **Design.** [Add a hole to the public course](https://opentoken2.vercel.app/greens). Place the flag and piers, sink the putt to prove it works and challenge a friend.
-- **Build with your own Codex or Claude plan.** [Add a trail after a missed shot](https://opentoken2.vercel.app/compare#run=v1.bay.retry) or [pick a change players requested](https://opentoken2.vercel.app/compare#requests). The [terminal tool](https://github.com/monterey-ai-labs/opentoken-run) asks for approval before one public build. You get a link to compare it with the original.
+- **Build with your own Codex or Claude plan.** [Choose one of six builds](https://opentoken2.vercel.app/start#build), from a ski race to a robot hand, or [pick a change players requested](https://opentoken2.vercel.app/compare#requests). The [terminal tool](https://github.com/monterey-ai-labs/opentoken-run) asks for approval before one public build. Share the result and invite someone to build a challenger.
 - **Help a library you use.** [Match dependencies to open issues](https://opentoken2.vercel.app/stack) in a JavaScript, Python or Rust project. Your project file stays on your device. [Get the offline version](https://github.com/monterey-ai-labs/opentoken-stack).
 
 [Choose another project](https://opentoken2.vercel.app/start) · [Use OpenToken in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse all projects](https://opentoken2.vercel.app/projects)
 
 ## Compare two builds
+
+[Do you prefer the same version when you read the code?](https://opentoken2.vercel.app/code#picks) Vote on three working demos and their source code to find out. Your browser compares your votes. You can also download this week’s public totals.
 
 [Can you tell which clock had tools?](https://opentoken2.vercel.app/compare/spot) Play four blind rounds, then inspect [all eight attempts, the original request and the browser checks](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/clock). We published the test plan before the first run.
 
