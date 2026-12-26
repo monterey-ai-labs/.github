@@ -8,7 +8,9 @@ Play a project in your browser, then use spare Codex or Claude time to improve i
 
 Try a game, a clock and a sorting demo. Each pair started from the same request and Codex model. See the token breakdown after you choose. [Play with a group](https://opentoken2.vercel.app/compare#group) or [inspect this week’s results](https://opentoken2.vercel.app/compare#results).
 
-[Compare your own HTML files offline](https://github.com/monterey-ai-labs/opentoken-compare) or [build a new Tiny Golf version from a terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve a single public build on your own plan.
+[Make a blind test with two screenshots or HTML files](https://opentoken2.vercel.app/pair). Your files stay on your device. [Get the offline tool and source](https://github.com/monterey-ai-labs/opentoken-compare).
+
+[See what players want](https://opentoken2.vercel.app/compare#requests) or [build a new Tiny Golf version from a terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve a single public build on your own plan.
 
 ## [Where 2.17 billion coding tokens went](https://opentoken2.vercel.app/tokens)
 
