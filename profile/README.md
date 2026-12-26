@@ -21,9 +21,13 @@ We gave Codex the same game request twice. One run used **21,650 tokens** and th
 
 [Start a group test](https://opentoken2.vercel.app/compare#group) and select **Present**. Share your screen or let everyone scan the QR code to try Tiny Golf, a [world clock](https://opentoken2.vercel.app/compare/clock) or a [sorting race](https://opentoken2.vercel.app/compare/sort). Each voter chooses whether to add their picks to the group. Reveal the totals together.
 
-[Finish both holes and share a scorecard](https://opentoken2.vercel.app/compare/finish) or [enter your own game](https://opentoken2.vercel.app/compare/enter). We used the same public command to build [Gull Rock](https://github.com/monterey-ai-labs/opentoken-run/tree/main/example).
+[Finish both holes](https://opentoken2.vercel.app/compare/finish) and send a friend the scorecard. Scanning it opens your score to beat without revealing your vote. You can also [enter your own game](https://opentoken2.vercel.app/compare/enter). We used the public command to build [Gull Rock](https://github.com/monterey-ai-labs/opentoken-run/tree/main/example).
 
-[Compare two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try the clock example](https://opentoken2.vercel.app/review#clock). The optional [GitHub Action](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/action) adds a voting link to your workflow summary. For private work, [compare two screenshots or HTML files offline](https://opentoken2.vercel.app/pair). [Get the source](https://github.com/monterey-ai-labs/opentoken-compare).
+**Review your own work**
+
+- [Compare two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try the clock example](https://opentoken2.vercel.app/review#clock).
+- Make a review link in [Codex or Claude Code](https://github.com/monterey-ai-labs/opentoken-skill#ask-for-feedback-from-your-editor) or add one to a [GitHub Actions summary](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/action).
+- For private work, [compare two screenshots or HTML files offline](https://opentoken2.vercel.app/pair). [Get the source](https://github.com/monterey-ai-labs/opentoken-compare).
 
 ## [Where 2.17 billion coding tokens went](https://opentoken2.vercel.app/tokens)
 
