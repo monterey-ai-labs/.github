@@ -33,6 +33,8 @@ We gave Codex the same game request twice. One run used **21,650 tokens** and th
 
 Ski First Chair, take a swing at Pebble Beach or try three robots. You can see how the reported total grew for each project. The numbers include cached input, and the [public data and counting method](https://github.com/monterey-ai-labs/opentoken-usage) explain what they cover.
 
+[Build a ski race](https://opentoken2.vercel.app/tokens#build=first-chair) or [challenge a public First Chair build](https://opentoken2.vercel.app/tokens#challenge=v1.first-chair.f4ccbb45-96ae-485a-bbc9-ee343d7b807b). After you approve the [terminal command](https://github.com/monterey-ai-labs/opentoken-run#build-a-standalone-prototype), your coding app starts from a blank file. The challenge gives you a link for people to play both versions and vote.
+
 **[Turn a year of coding into a skyline](https://opentoken2.vercel.app/year)**. Each building represents one month. Your Codex and Claude Code logs stay on your device. Share the monthly ranges or edit a building in Open City.
 
 [![Example skyline of monthly token use](https://raw.githubusercontent.com/monterey-ai-labs/opentoken-usage/main/public/year.png)](https://opentoken2.vercel.app/year)
