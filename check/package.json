@@ -1,0 +1,1 @@
+{ "name": "opentoken-check", "private": true, "type": "module", "dependencies": { "acorn": "8.19.2", "playwright-core": "1.66.1" } }

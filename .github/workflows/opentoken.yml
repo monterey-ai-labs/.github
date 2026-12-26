@@ -1,0 +1,124 @@
+# Every project's repo runs this. A pull request is tried out in Chrome, merged
+# if it works, and published. Fixing something here fixes it for all of them.
+name: OpenToken project
+on:
+  workflow_call:
+
+# Each job asks for what it needs. The one that runs code from a pull request
+# can only read, and holds no secrets.
+permissions: {}
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request_target' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      reason: ${{ steps.try.outputs.reason || steps.fits.outputs.reason }}
+    steps:
+      - name: Does it still fit on main?
+        id: fits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          for n in $(seq 15); do
+            can=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .mergeable)
+            [ "$can" = true ] && exit 0
+            [ "$can" = false ] && break
+            sleep 2
+          done
+          echo "reason=Someone else changed the same lines first. Merge main into your branch, sort out the conflicts and push again." >> "$GITHUB_OUTPUT"
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          repository: monterey-ai-labs/.github
+          path: tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          path: site
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: tools/check
+      - name: Try it in Chrome
+        id: try
+        env:
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node tools/check/check.mjs site
+
+  explain:
+    needs: check
+    if: failure() && github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REASON: ${{ needs.check.outputs.reason }}
+        run: |
+          printf 'Not merged yet. %s\n\nPush a fix to this branch and it gets checked again.\n' "${REASON:-The check stopped before it finished. Its log says why.}" > said.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file said.md
+
+  merge:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Only the commit that was checked. A later push gets its own check.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$HEAD"
+
+  publish:
+    needs: merge
+    if: always() && (needs.merge.result == 'success' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: publish-${{ github.repository }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: monterey-ai-labs/.github
+          path: tools
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          persist-credentials: false
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/check/changes.mjs site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - name: Tell OpenToken
+        env:
+          SHA: ${{ steps.list.outputs.sha }}
+        run: curl -fsS --retry 4 --retry-all-errors -X POST "https://opentoken2.vercel.app/repo/${GITHUB_REPOSITORY#*/}?sha=$SHA"
