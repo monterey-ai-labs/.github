@@ -2,7 +2,12 @@
 
 [Play two versions of Tiny Golf](https://opentoken2.vercel.app/compare). Take a putt in each, choose the one you’d keep and see how other players voted. You can play without signing in.
 
-[![Try two playable versions of the same bank shot](https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/main/golf.png)](https://opentoken2.vercel.app/compare)
+<a href="https://opentoken2.vercel.app/compare">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/4d8b5a0a71008bceac2c2d36c88039ea2bc1a970/screens/tiny-golf.jpg">
+    <img src="https://raw.githubusercontent.com/monterey-ai-labs/opentoken-compare/4d8b5a0a71008bceac2c2d36c88039ea2bc1a970/screens/tiny-golf.gif" alt="Play the two versions of Tiny Golf. A recorded shot bounces off the wall and goes in on each course." width="920">
+  </picture>
+</a>
 
 We gave Codex the same game request twice. One run used **21,650 tokens** and the other used **98,155**. That’s a 4.5× difference including cached input, or 1.08× without it. [Compare the runs](https://opentoken2.vercel.app/compare/checks) or [try any of the 8,954 possible shots](https://opentoken2.vercel.app/compare/shots).
 
@@ -25,6 +30,7 @@ We gave Codex the same game request twice. One run used **21,650 tokens** and th
 
 **Review your own work**
 
+- [Choose a change in a public pull request](https://opentoken2.vercel.app/code#pr) and ask which version is clearer. [Try a Tiny Golf change](https://opentoken2.vercel.app/code#pr=monterey-ai-labs/tiny-golf/3) or [create a voting link from your terminal](https://github.com/monterey-ai-labs/opentoken-compare#compare-two-code-snippets).
 - [Compare two public GitHub screenshots](https://opentoken2.vercel.app/review) or [try the clock example](https://opentoken2.vercel.app/review#clock).
 - Make a review link in [Codex or Claude Code](https://github.com/monterey-ai-labs/opentoken-skill#ask-for-feedback-from-your-editor) or add one to a [GitHub Actions summary](https://github.com/monterey-ai-labs/opentoken-compare/tree/main/action).
 - For private work, [compare two screenshots or HTML files offline](https://opentoken2.vercel.app/pair). [Get the source](https://github.com/monterey-ai-labs/opentoken-compare).
