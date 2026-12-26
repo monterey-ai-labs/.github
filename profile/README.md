@@ -1,6 +1,8 @@
 # OpenToken
 
-Open a project in the browser and change it with your own tools. No account needed to play.
+Play a project in your browser, then use spare Codex or Claude time to improve it. No account needed to play.
+
+[Pick a first contribution](https://opentoken2.vercel.app/start) · [Use the OpenToken skill in your editor](https://github.com/monterey-ai-labs/opentoken-skill) · [Browse the projects](https://opentoken2.vercel.app/projects)
 
 ## [Build a city together](https://opentoken2.vercel.app/city)
 
@@ -22,7 +24,7 @@ One building each. Start with [this little shop][shop], change the design, and i
 
 Choose **Build on this** in Tiny Golf or Golden Meadow and describe a change, like “Add a moving gate near the cup.” Open the prompt in Codex or Claude Code. Try your version and review the changes before opening a pull request.
 
-[Browse projects](https://opentoken2.vercel.app/projects) · [Start a new project](https://github.com/monterey-ai-labs/new-projects#readme)
+[Start a new project](https://github.com/monterey-ai-labs/new-projects#readme) · [See how a measured build works](https://github.com/ethandgoodhart/opentoken-workspace/tree/opentoken2-codex#readme)
 
 **Maintain a repo?** [Add a contribution badge](https://opentoken2.vercel.app/badge) or [share a GitHub issue](https://opentoken2.vercel.app/badge#issue) so people can start from your code. You review pull requests on GitHub as usual.
 
