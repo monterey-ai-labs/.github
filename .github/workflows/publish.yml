@@ -1,0 +1,69 @@
+# Merges a pull request that passed its check, publishes main and tells
+# OpenToken. It never runs anything from the pull request.
+name: Publish
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  merge:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      actions: read
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: monterey-ai-labs/.github
+          path: tools
+          persist-credentials: false
+      - id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+          HEAD: ${{ github.event.workflow_run.head_sha }}
+          RESULT: ${{ github.event.workflow_run.conclusion }}
+        run: node tools/check/merge.mjs
+
+  publish:
+    needs: merge
+    if: always() && (needs.merge.outputs.merged == 'yes' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: publish-${{ github.repository }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: monterey-ai-labs/.github
+          path: tools
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: site
+          persist-credentials: false
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/check/changes.mjs site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - name: Tell OpenToken
+        env:
+          SHA: ${{ steps.list.outputs.sha }}
+        run: curl -fsS --retry 4 --retry-all-errors -X POST "https://opentoken2.vercel.app/repo/${GITHUB_REPOSITORY#*/}?sha=$SHA"

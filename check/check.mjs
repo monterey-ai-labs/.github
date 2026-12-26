@@ -2,24 +2,25 @@
 // be after merging, with main as the commit before it. It says why not in plain
 // words, because the reason is posted on the pull request.
 import { execFileSync } from 'node:child_process'
-import { appendFileSync, existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 import { problems } from './code.mjs'
+import { guarded, guardedWhy } from './guard.mjs'
 
 const site = resolve(process.argv[2])
 const git = (...a) => execFileSync('git', ['-c', 'safe.directory=*', '-C', site, ...a], { encoding: 'utf8', maxBuffer: 1e9 })
 const no = (why) => {
-  console.error(why)
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, 'reason=' + why.replace(/\s+/g, ' ').slice(0, 900) + '\n')
+  // GitHub shows this on the pull request, and merge.mjs reads it from there.
+  const line = why.replace(/\s+/g, ' ').slice(0, 900)
+  console.error(process.env.CI ? '::error::' + line.replace(/%/g, '%25') : line)
   process.exit(1)
 }
 const changed = git('diff', '--name-only', '-z', 'HEAD^1', 'HEAD').split('\0').filter(Boolean)
 if (!changed.length) no('It doesn’t change any files.')
-// Everyone's agents read these files or run what is in them, so nobody can change them unseen.
-const guarded = changed.find((f) => /(^|\/)(\.[^/]|(agents|claude|gemini|copilot-instructions)[^/]*\.md$|package\.json$|.*\.(sh|command|bat|ps1)$)/i.test(f))
-if (guarded) no(guarded + ' tells other people’s computers what to do, so a person has to approve that part. Take it out to go live now.')
+const held = guarded(changed)
+if (held) no(guardedWhy(held))
 const files = git('ls-tree', '-r', '-z', '-l', 'HEAD').split('\0').filter(Boolean).map((l) => /^(\d+) \w+ \w+ +(\S+)\t(.*)$/s.exec(l).slice(1))
 for (const [mode, size, path] of files) {
   if (mode === '120000' || mode === '160000') no(path + ' is a link to somewhere else. Put the real file there.')
