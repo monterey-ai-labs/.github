@@ -6,11 +6,13 @@ Play a project in your browser, then use spare Codex or Claude time to improve i
 
 ## [Which version would you keep?](https://opentoken2.vercel.app/compare)
 
-Try a game, a clock and a sorting demo. Each pair started from the same request and Codex model. See the token breakdown after you choose. [Play with a group](https://opentoken2.vercel.app/compare#group) or [inspect this week’s results](https://opentoken2.vercel.app/compare#results).
+Try a game, a [world clock](https://opentoken2.vercel.app/compare/clock) and a [sorting race](https://opentoken2.vercel.app/compare/sort). Each pair started from the same request and Codex model. See the token breakdown after you choose. [Play with a group](https://opentoken2.vercel.app/compare#group) or [inspect this week’s results](https://opentoken2.vercel.app/compare#results).
 
 [Make a blind test with two screenshots or HTML files](https://opentoken2.vercel.app/pair). Your files stay on your device. [Get the offline tool and source](https://github.com/monterey-ai-labs/opentoken-compare).
 
-[See what players want](https://opentoken2.vercel.app/compare#requests) or [build a new Tiny Golf version from a terminal](https://github.com/monterey-ai-labs/opentoken-run). You approve a single public build on your own plan.
+[Check all six runs](https://opentoken2.vercel.app/compare/checks). The runs with edits used 258,118 more tokens. Cached input accounted for 95.8% of that gap.
+
+[Enter the Tiny Golf Open](https://opentoken2.vercel.app/compare/open) with an HTML file or [build a game from your terminal](https://github.com/monterey-ai-labs/opentoken-run) on your own plan. You can also [pick a change players want](https://opentoken2.vercel.app/compare#requests).
 
 ## [Where 2.17 billion coding tokens went](https://opentoken2.vercel.app/tokens)
 
