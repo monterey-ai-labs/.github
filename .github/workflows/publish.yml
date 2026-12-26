@@ -15,6 +15,8 @@ jobs:
       actions: read
     outputs:
       merged: ${{ steps.merge.outputs.merged }}
+      number: ${{ steps.merge.outputs.number }}
+      link: ${{ steps.merge.outputs.link }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -67,3 +69,17 @@ jobs:
         env:
           SHA: ${{ steps.list.outputs.sha }}
         run: curl -fsS --retry 4 --retry-all-errors -X POST "https://opentoken2.vercel.app/repo/${GITHUB_REPOSITORY#*/}?sha=$SHA"
+
+  # So whoever made it, or their agent, knows it's up and where.
+  announce:
+    needs: [merge, publish]
+    if: always() && needs.merge.outputs.merged == 'yes' && needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.merge.outputs.number }}
+          LINK: ${{ needs.merge.outputs.link }}
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "It’s live: $LINK"

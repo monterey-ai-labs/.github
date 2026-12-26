@@ -33,7 +33,7 @@ let fresh
 if (/"new-projects"/.test(main('opentoken.json') || '')) {
   const names = new Set(changed.map((f) => folder.exec(f)?.[1]))
   fresh = [...names][0]
-  if (names.size !== 1 || !fresh) no('Add one new folder for your project, in lowercase like tiny-golf, and leave everything else alone.')
+  if (names.size !== 1 || !fresh) no('Add one new folder for your project, in lowercase like paper-boats, and leave everything else alone.')
   if (reserved.includes(fresh) || git('ls-tree', '--name-only', 'HEAD^1', fresh).trim() || (await fetch('https://github.com/monterey-ai-labs/' + fresh, { method: 'HEAD' })).status === 200)
     no('There is already a project called ' + fresh + '. Pick another folder name, or change that one in its own repo.')
   const read = (f) => (existsSync(join(site, fresh, f)) ? readFileSync(join(site, fresh, f), 'utf8') : '')

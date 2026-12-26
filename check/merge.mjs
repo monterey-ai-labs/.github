@@ -4,9 +4,10 @@
 import { execFileSync } from 'node:child_process'
 import { appendFileSync } from 'node:fs'
 import { guarded, guardedWhy } from './guard.mjs'
+import { folder } from './project.mjs'
 const { GITHUB_REPOSITORY: repo, RUN, HEAD, RESULT } = process.env
 const gh = (...a) => execFileSync('gh', a, { encoding: 'utf8', maxBuffer: 1e8 })
-const api = (path) => JSON.parse(gh('api', 'repos/' + repo + '/' + path))
+const api = (path) => JSON.parse(gh('api', 'repos/' + repo + (path && '/' + path)))
 const open = JSON.parse(gh('pr', 'list', '-R', repo, '--state', 'open', '--limit', '200', '--json', 'number,headRefOid,isDraft,baseRefName'))
 const pr = open.find((p) => p.headRefOid === HEAD && p.baseRefName === 'main')
 if (!pr || pr.isDraft) {
@@ -33,4 +34,8 @@ try {
   console.error(e.stderr)
   say('It passed, but doesn’t fit on main any more. Merge main into your branch, sort out any conflicts and push again.')
 }
-appendFileSync(process.env.GITHUB_OUTPUT, 'merged=yes\n')
+// A new project's post is named after its folder. The others have their post as the repo's homepage.
+const fresh = repo.endsWith('/new-projects') && files.map((f) => folder.exec(f)?.[1]).find(Boolean)
+const home = fresh ? 'https://opentoken2.vercel.app/p/' + fresh : api('').homepage
+const link = /^https:\/\/[\w.-]+\.vercel\.app\/[\w./%-]*$/.test(home) ? home : 'https://opentoken2.vercel.app'
+appendFileSync(process.env.GITHUB_OUTPUT, 'merged=yes\nnumber=' + pr.number + '\nlink=' + link + '\n')
